@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :review do
-    trainer_name { "MyString" }
-    rating { 1 }
-    comment { "MyText" }
-    favorite_pokemon { nil }
+    association :favorite_pokemon
+    trainer_name { Faker::Name.name }
+    rating { rand(1..10) }
+    comment { Faker::Lorem.sentence(word_count: 10) }
   end
 end
