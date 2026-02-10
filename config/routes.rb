@@ -11,15 +11,8 @@ Rails.application.routes.draw do
 
   namespace :api do
     namespace :v1 do # app/controllers/api/v1/
-      get "pokemon/search", to: "pokemon_api#search"
-      get "pokemon/:id_or_name", to: "pokemon_api#show"
-
+      resources :pokemon, only: [ :index, :show ], controller: "pokemon_api"
       resources :favorite_pokemons, except: [ :new, :edit ] do # /api/v1/favorite_pokemons
-        collection do # ID is NOT needed
-          get :top_rated # /api/v1/favorite_pokemons/top_rated
-          get :by_type # /api/v1/favorite_pokemons/by_type
-        end
-
         resources :reviews, only: [ :index, :create ] # api/v1/favorite_pokemons/:favorite_pokemon_id/reviews
       end
 

@@ -8,6 +8,7 @@ class PokemonApiService
     return format_pokemon_data(response.parsed_response) if response.success?
 
     Rails.logger.error "PokéAPI Error: #{response.code} for #{id_or_name}"
+    nil
   end
 
   def search_pokemon(query) = get_pokemon_details(query.downcase.strip)
